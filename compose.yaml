@@ -1,0 +1,21 @@
+services:
+  app:
+    image: ${APP_IMAGE:?APP_IMAGE is not set}
+    container_name: myapp
+    init: true
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8081:3000"
+    environment:
+      NODE_ENV: production
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 5s
+      timeout: 3s
+      retries: 6
+      start_period: 10s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

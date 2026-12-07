@@ -1,0 +1,9 @@
+node_modules/
+.env
+.env.*
+*.log
+*.key
+*.pem
+coverage/
+# Local only: holds this machine's VM address
+server/grant-access.ps1
