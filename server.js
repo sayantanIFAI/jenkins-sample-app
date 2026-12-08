@@ -8,7 +8,7 @@ const server = http.createServer((req, res) => {
     return res.end('ok');
   }
   res.writeHead(200, { 'Content-Type': 'text/plain' });
-  res.end('Deployed successfully\n');
+  res.end('Deployed automatically\n');
 });
 
 if (require.main === module) {
